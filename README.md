@@ -493,7 +493,7 @@ Your merged work also counts toward **[Esploro talent](https://github.com/esplor
 
 ## Licence
 
-[MIT](LICENSE) © AutoXGBoost Contributors
+[MIT](LICENSE) © Skelf Research Limited and the AutoXGBoost contributors
 
 ## Part of Esploro
 

@@ -4,7 +4,7 @@
 name = "autoxgboost"
 version = "0.5.0"
 description = "AutoML for financial tabular data, built around XGBoost: walk-forward validation, SHAP, model cards, MCP server"
-authors = [{name = "Esploro", email = "hello@esploro.group"}]
+authors = [{name = "Skelf Research Limited", email = "hello@esploro.group"}]
 maintainers = [{name = "Dipankar Sarkar", email = "me@dipankar.name"}]
 dynamic = ["readme"]
 license = {text = "MIT"}
