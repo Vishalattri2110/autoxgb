@@ -243,6 +243,41 @@ def test_cli_reasons_json_and_csv(tmp_path: Path) -> None:
     assert len(rows) == 20
     assert "reason_1_code" in rows[0] and "reason_2_contribution" in rows[0]
 
+    txt_out = tmp_path / "reasons.txt"
+    res_txt = runner.invoke(
+        app,
+        ["reasons", str(model_path), str(score_csv), "-o", str(txt_out)],
+    )
+    assert res_txt.exit_code == 1, res_txt.output
+    assert "Unsupported output format: .txt (expected .json or .csv)" in res_txt.output
+    assert not txt_out.exists()
+
+    score_bytes = score_csv.read_bytes()
+    res_overwrite = runner.invoke(
+        app,
+        ["reasons", str(model_path), str(score_csv), "-o", str(score_csv)],
+    )
+    assert res_overwrite.exit_code == 1, res_overwrite.output
+    assert "Output would overwrite an input file" in res_overwrite.output
+    assert score_csv.read_bytes() == score_bytes
+
+    codes_bytes = codes_csv.read_bytes()
+    res_codes = runner.invoke(
+        app,
+        [
+            "reasons",
+            str(model_path),
+            str(score_csv),
+            "--codes",
+            str(codes_csv),
+            "-o",
+            str(codes_csv),
+        ],
+    )
+    assert res_codes.exit_code == 1, res_codes.output
+    assert "Output would overwrite an input file" in res_codes.output
+    assert codes_csv.read_bytes() == codes_bytes
+
 
 def test_mcp_adverse_action_reasons(tmp_path: Path) -> None:
     pytest.importorskip("mcp")
